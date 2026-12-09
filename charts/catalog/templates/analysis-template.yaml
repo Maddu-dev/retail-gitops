@@ -8,18 +8,21 @@ spec:
   metrics:
     - name: preview-smoke
       interval: 10s
-      count: 3                    # must pass 3 consecutive times
+      count: 3
       failureLimit: 1
       provider:
         job:
           spec:
-            restartPolicy: Never
-            containers:
-              - name: smoke
-                image: curlimages/curl:8.10.1
-                command:
-                  - sh
-                  - -c
-                  - |
-                    curl -sf http://{{ include "catalog.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
+            backoffLimit: 1
+            template:                      # ← JobSpec requires this wrapper
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: smoke
+                    image: curlimages/curl:8.10.1
+                    command:
+                      - sh
+                      - -c
+                      - |
+                        curl -sf http://{{ include "catalog.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
 {{- end }}

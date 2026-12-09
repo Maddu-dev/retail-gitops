@@ -6,7 +6,8 @@ metadata:
   name: {{ include "catalog.fullname" . }}
   labels: {{- include "catalog.labels" . | nindent 4 }}
 spec:
-  podSelector: { matchLabels: {{- include "catalog.selectorLabels" . | nindent 6 }} }
+  podSelector:
+    matchLabels: {{- include "catalog.selectorLabels" . | nindent 6 }} 
   policyTypes: [Ingress]
   ingress:
     - from:
