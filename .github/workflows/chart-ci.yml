@@ -21,7 +21,7 @@ jobs:
           set -e
           for d in charts/*/; do
             echo "=== $d ==="
-            helm lint "$d"
+            helm lint "$d" --values "$d/ci/all-enabled.yaml"
             helm template "$d" -f "$d/ci/all-enabled.yaml" | \
               kubeconform -strict -summary -ignore-missing-schemas \
                 -schema-location default \
