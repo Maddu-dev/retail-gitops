@@ -1,0 +1,19 @@
+image:
+  repository: apsfl/retail-catalog
+  tag: "set-by-promotion-pr"      # PR from dev→stage sets the validated sha
+
+replicaCount: 2
+rollout:
+  enabled: true
+  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  analysis: { enabled: true }
+
+database:
+  endpoint: "catalog.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
+  name: catalog
+externalSecrets:
+  enabled: true
+  remoteKeys: { dbUser: retail/stage/catalog/db-user, dbPassword: retail/stage/catalog/db-password }
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
+monitoring:  { serviceMonitor: { enabled: true } }

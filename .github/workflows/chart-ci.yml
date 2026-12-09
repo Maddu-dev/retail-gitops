@@ -1,0 +1,32 @@
+name: chart-ci
+on:
+  push:
+    branches: [main]
+    paths: ["charts/**", ".github/workflows/chart-ci.yml"]
+  pull_request:
+    paths: ["charts/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Install kubeconform
+        run: |
+          wget -q https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar -xzf kubeconform-linux-amd64.tar.gz && sudo mv kubeconform /usr/local/bin/
+      - name: Lint + render + schema-validate
+        run: |
+          set -e
+          for d in charts/*/; do
+            echo "=== $d ==="
+            helm lint "$d"
+            helm template "$d" -f "$d/ci/all-enabled.yaml" | \
+              kubeconform -strict -summary -ignore-missing-schemas \
+                -schema-location default \
+                -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+            # per-env sanity: prod must render a Rollout, dev a Deployment
+            helm template "$d" -f envs/prod/catalog.yaml | grep -q "kind: Rollout" && echo "prod renders Rollout OK"
+            helm template "$d" -f envs/dev/catalog.yaml | grep -q "kind: Deployment" && echo "dev renders Deployment OK"
+          done

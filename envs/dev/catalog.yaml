@@ -1,0 +1,16 @@
+image:
+  repository: apsfl/retail-catalog
+  tag: "set-by-ci-promotion"      # retail-app CI bumps this to the commit sha
+
+replicaCount: 1
+rollout: { enabled: false }       # dev = simple Deployment, fast iteration
+
+database:
+  endpoint: "catalog-db.dev.svc:3306"   # TODO: dev DB (small in-cluster or RDS)
+  name: catalog
+  user: catalog_user
+  password: "dev-only-value"
+externalSecrets: { enabled: false }
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
+monitoring:  { serviceMonitor: { enabled: false } }
