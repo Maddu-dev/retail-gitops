@@ -8,13 +8,13 @@ containers:
     imagePullPolicy: {{ .Values.image.pullPolicy }}
     ports: [{ name: http, containerPort: {{ .Values.containerPort }} }]
     env:
-      - { name: DB_ENDPOINT, value: {{ required "database.endpoint required" .Values.database.endpoint | quote }} }
-      - { name: DB_NAME,     value: {{ .Values.database.name | quote }} }
-      - name: DB_USER
-        valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: DB_USER } }
-      - name: DB_PASSWORD
-        valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: DB_PASSWORD } }
-      - { name: MESSAGING_CONSUMER_ENABLED, value: {{ .Values.consumer.enabled | quote }} }
+      - { name: RETAIL_CATALOG_PERSISTENCE_PROVIDER, value: {{ required "persistence.provider required" .Values.persistence.provider | quote }} }
+      - { name: RETAIL_CATALOG_PERSISTENCE_ENDPOINT, value: {{ .Values.persistence.endpoint | quote }} }
+      - { name: RETAIL_CATALOG_PERSISTENCE_DB_NAME,  value: {{ .Values.persistence.dbName | quote }} }
+      - name: RETAIL_CATALOG_PERSISTENCE_USER
+        valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: RETAIL_CATALOG_PERSISTENCE_USER } }
+      - name: RETAIL_CATALOG_PERSISTENCE_PASSWORD
+        valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: RETAIL_CATALOG_PERSISTENCE_PASSWORD } }
     lifecycle:
       preStop:
         exec: { command: ["sh", "-c", "sleep {{ .Values.lifecycle.preStopSleep }}"] }

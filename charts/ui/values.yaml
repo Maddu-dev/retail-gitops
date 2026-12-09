@@ -8,17 +8,7 @@ containerPort: 8080
 
 service: { type: ClusterIP, port: 80, targetPort: 8080 }
 
-database:
-  endpoint: ""               # e.g. ui.xxxx.rds.amazonaws.com:3306
-  name: ui
-
-externalSecrets:
-  enabled: true
-  secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
-  remoteKeys: { dbUser: retail/ui/db-user, dbPassword: retail/ui/db-password }
-# user/password below are the dev fallback (read only when ESO disabled)
-  user: ""
-  password: ""
+upstream: { catalog: "", carts: "", orders: "", checkout: "" }
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
 # Dormant for ui (no queue consumers) â€” orders/checkout use it for real.
