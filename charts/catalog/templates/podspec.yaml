@@ -8,13 +8,16 @@ containers:
     imagePullPolicy: {{ .Values.image.pullPolicy }}
     ports: [{ name: http, containerPort: {{ .Values.containerPort }} }]
     env:
+    
       - { name: RETAIL_CATALOG_PERSISTENCE_PROVIDER, value: {{ required "persistence.provider required" .Values.persistence.provider | quote }} }
       - { name: RETAIL_CATALOG_PERSISTENCE_ENDPOINT, value: {{ .Values.persistence.endpoint | quote }} }
       - { name: RETAIL_CATALOG_PERSISTENCE_DB_NAME,  value: {{ .Values.persistence.dbName | quote }} }
+        {{- if ne .Values.persistence.provider "in-memory" }}
       - name: RETAIL_CATALOG_PERSISTENCE_USER
         valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: RETAIL_CATALOG_PERSISTENCE_USER } }
       - name: RETAIL_CATALOG_PERSISTENCE_PASSWORD
         valueFrom: { secretKeyRef: { name: {{ include "catalog.dbSecretName" . }}, key: RETAIL_CATALOG_PERSISTENCE_PASSWORD } }
+        {{- end }}
     lifecycle:
       preStop:
         exec: { command: ["sh", "-c", "sleep {{ .Values.lifecycle.preStopSleep }}"] }
