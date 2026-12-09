@@ -10,7 +10,7 @@ upstream:
   carts:    "http://carts.retail-dev.svc:80"
   orders:   "http://orders.retail-dev.svc:80"
   checkout: "http://checkout.retail-dev.svc:80"
-externalSecrets: { enabled: false }
+
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: false } }

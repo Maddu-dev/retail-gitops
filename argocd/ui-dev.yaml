@@ -11,6 +11,7 @@ spec:
     targetRevision: main
     path: charts/ui
     helm:
+      releaseName: ui
       valueFiles:
         - values.yaml
         - ../../envs/dev/ui.yaml

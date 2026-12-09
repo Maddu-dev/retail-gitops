@@ -11,6 +11,7 @@ spec:
     targetRevision: main
     path: charts/catalog
     helm:
+      releaseName: catalog 
       valueFiles:
         - values.yaml
         - ../../envs/dev/catalog.yaml

@@ -8,12 +8,11 @@ rollout:
   blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
-database:
-  endpoint: "ui.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
-  name: ui
-externalSecrets:
-  enabled: true
-  remoteKeys: { dbUser: retail/stage/ui/db-user, dbPassword: retail/stage/ui/db-password }
+upstream:
+  catalog:  "http://catalog-active.retail-stage.svc:80"
+  carts:    "http://carts-active.retail-stage.svc:80"
+  orders:   "http://orders-active.retail-stage.svc:80"
+  checkout: "http://checkout-active.retail-stage.svc:80"
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

@@ -11,4 +11,3 @@ app.kubernetes.io/name: {{ include "ui.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- define "ui.serviceAccountName" -}}{{ .Values.serviceAccount.name | default (include "ui.fullname" .) }}{{- end }}
-{{- define "ui.dbSecretName" -}}{{ include "ui.fullname" . }}-db{{- end }}
