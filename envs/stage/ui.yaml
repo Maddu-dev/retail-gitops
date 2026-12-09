@@ -1,0 +1,19 @@
+﻿image:
+  repository: apsfl/retail-ui
+  tag: "set-by-promotion-pr"      # PR from devâ†’stage sets the validated sha
+
+replicaCount: 2
+rollout:
+  enabled: true
+  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  analysis: { enabled: true }
+
+database:
+  endpoint: "ui.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
+  name: ui
+externalSecrets:
+  enabled: true
+  remoteKeys: { dbUser: retail/stage/ui/db-user, dbPassword: retail/stage/ui/db-password }
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
+monitoring:  { serviceMonitor: { enabled: true } }

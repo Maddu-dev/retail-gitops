@@ -1,0 +1,6 @@
+﻿apiVersion: v2
+name: ui
+description: Retail ui service (Go/Gin) â€” stateless, external DB, blue-green capable
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

@@ -1,0 +1,31 @@
+﻿{{- define "ui.podSpec" -}}
+serviceAccountName: {{ include "ui.serviceAccountName" . }}
+terminationGracePeriodSeconds: {{ .Values.lifecycle.terminationGracePeriodSeconds }}
+securityContext: {{- toYaml .Values.podSecurityContext | nindent 2 }}
+containers:
+  - name: {{ .Chart.Name }}
+    image: "{{ .Values.image.repository }}:{{ required "image.tag is required (set per-env)" .Values.image.tag }}"
+    imagePullPolicy: {{ .Values.image.pullPolicy }}
+    ports: [{ name: http, containerPort: {{ .Values.containerPort }} }]
+    env:
+      - { name: DB_ENDPOINT, value: {{ required "database.endpoint required" .Values.database.endpoint | quote }} }
+      - { name: DB_NAME,     value: {{ .Values.database.name | quote }} }
+      - name: DB_USER
+        valueFrom: { secretKeyRef: { name: {{ include "ui.dbSecretName" . }}, key: DB_USER } }
+      - name: DB_PASSWORD
+        valueFrom: { secretKeyRef: { name: {{ include "ui.dbSecretName" . }}, key: DB_PASSWORD } }
+      - { name: MESSAGING_CONSUMER_ENABLED, value: {{ .Values.consumer.enabled | quote }} }
+    lifecycle:
+      preStop:
+        exec: { command: ["sh", "-c", "sleep {{ .Values.lifecycle.preStopSleep }}"] }
+    readinessProbe:
+      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    livenessProbe:
+      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      initialDelaySeconds: 15
+      periodSeconds: 20
+    resources: {{- toYaml .Values.resources | nindent 6 }}
+    securityContext: {{- toYaml .Values.securityContext | nindent 6 }}
+{{- end }}

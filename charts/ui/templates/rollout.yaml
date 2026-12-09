@@ -1,0 +1,30 @@
+﻿{{- if .Values.rollout.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ include "ui.fullname" . }}
+  labels: {{- include "ui.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.hpa.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "ui.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "ui.selectorLabels" . | nindent 8 }}
+      annotations:
+        checksum/dbsecret: {{ include (print $.Template.BasePath "/secret-or-es.yaml") . | sha256sum | trunc 63 }}
+    spec: {{- include "ui.podSpec" . | nindent 6 }}
+  strategy:
+    blueGreen:
+      activeService: {{ include "ui.fullname" . }}-active
+      previewService: {{ include "ui.fullname" . }}-preview
+      autoPromotionEnabled: {{ .Values.rollout.blueGreen.autoPromotionEnabled }}
+      scaleDownDelaySeconds: {{ .Values.rollout.blueGreen.scaleDownDelaySeconds }}
+      {{- if .Values.rollout.analysis.enabled }}
+      prePromotionAnalysis:
+        templates:
+          - templateName: {{ include "ui.fullname" . }}-smoke
+      {{- end }}
+{{- end }}

@@ -1,0 +1,28 @@
+﻿{{- if and .Values.rollout.enabled .Values.rollout.analysis.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: {{ include "ui.fullname" . }}-smoke
+  labels: {{- include "ui.labels" . | nindent 4 }}
+spec:
+  metrics:
+    - name: preview-smoke
+      interval: 10s
+      count: 3
+      failureLimit: 1
+      provider:
+        job:
+          spec:
+            backoffLimit: 1
+            template:                      # â† JobSpec requires this wrapper
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: smoke
+                    image: curlimages/curl:8.10.1
+                    command:
+                      - sh
+                      - -c
+                      - |
+                        curl -sf http://{{ include "ui.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
+{{- end }}
