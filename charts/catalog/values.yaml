@@ -12,6 +12,8 @@ persistence:
   provider: in-memory        # in-memory | mysql
   endpoint: ""
   dbName: catalog
+  user: ""        # dev fallback (read only when ESO disabled)
+  password: ""
 
 externalSecrets:
   enabled: true
