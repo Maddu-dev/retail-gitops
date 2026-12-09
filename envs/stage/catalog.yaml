@@ -8,9 +8,10 @@ rollout:
   blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
-database:
+persistence:
+  provider: mysql
   endpoint: "catalog.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
-  name: catalog
+  dbName: catalog
 externalSecrets:
   enabled: true
   remoteKeys: { dbUser: retail/stage/catalog/db-user, dbPassword: retail/stage/catalog/db-password }
