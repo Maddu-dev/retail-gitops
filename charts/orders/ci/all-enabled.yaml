@@ -1,13 +1,43 @@
+# Renders EVERY optional resource — including the ESO ExternalSecret with
+# all four remote keys populated (kubeconform -strict requires non-empty remoteRef.key).
 image: { tag: "ci" }
-database: { endpoint: "db:3306", name: orders, user: ci, password: ci }
-consumer: { enabled: true }
+
+persistence:
+  provider: mysql
+  endpoint: "db:3306"
+  name: orders
+  user: ci
+  password: ci
+
+messaging:
+  provider: rabbitmq
+  rabbitmq:
+    addresses: "amqp://rabbitmq:5672"
+    user: ci
+    password: ci
+
+externalSecrets:
+  enabled: true
+  secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
+  remoteKeys:
+    dbUser: ci/orders/db-user
+    dbPassword: ci/orders/db-password
+    mqUser: ci/orders/mq-user
+    mqPassword: ci/orders/mq-password
+
 rollout:
   enabled: true
   blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 60 }
   analysis: { enabled: true }
+
 autoscaling:
   hpa: { enabled: false }
-  keda: { enabled: true, minReplicas: 1, maxReplicas: 4, triggers: [{ type: prometheus, metadata: { serverAddress: "http://prom:9090", query: "up", threshold: "10" } }] }
+  keda:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 4
+    triggers: [{ type: prometheus, metadata: { serverAddress: "http://prom:9090", query: "up", threshold: "10" } }]
+
 monitoring: { serviceMonitor: { enabled: true } }
 networkPolicy: { enabled: true }
 pdb: { enabled: true }

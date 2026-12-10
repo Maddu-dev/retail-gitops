@@ -1,6 +1,9 @@
 image: { tag: "ci" }
-database: { endpoint: "db:3306", name: checkout, user: ci, password: ci }
-consumer: { enabled: true }
+persistence: { provider: redis, redis: { url: "redis://ci:6379" } }
+endpoints: { orders: "http://orders:80" }
+externalSecrets:
+  enabled: true
+  remoteKeys: { redisUrl: ci/checkout/redis-url }
 rollout:
   enabled: true
   blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 60 }

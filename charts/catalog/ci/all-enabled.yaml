@@ -1,13 +1,14 @@
 image: { tag: "ci" }
-database: { endpoint: "db:3306", name: catalog, user: ci, password: ci }
-consumer: { enabled: true }
+persistence: { provider: mysql, endpoint: "db:3306", dbName: catalog, user: ci, password: ci }
+externalSecrets:
+  enabled: true
+  secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
+  remoteKeys: { dbUser: ci/catalog/db-user, dbPassword: ci/catalog/db-password }
 rollout:
   enabled: true
   blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 60 }
   analysis: { enabled: true }
-autoscaling:
-  hpa: { enabled: false }
-  keda: { enabled: true, minReplicas: 1, maxReplicas: 4, triggers: [{ type: prometheus, metadata: { serverAddress: "http://prom:9090", query: "up", threshold: "10" } }] }
+autoscaling: { hpa: { enabled: false }, keda: { enabled: true, minReplicas: 1, maxReplicas: 4, triggers: [{ type: prometheus, metadata: { serverAddress: "http://prom:9090", query: "up", threshold: "10" } }] } }
 monitoring: { serviceMonitor: { enabled: true } }
 networkPolicy: { enabled: true }
 pdb: { enabled: true }
