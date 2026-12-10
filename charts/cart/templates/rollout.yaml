@@ -13,7 +13,6 @@ spec:
   template:
     metadata:
       labels: {{- include "cart.selectorLabels" . | nindent 8 }}
-      annotations:
         
     spec: {{- include "cart.podSpec" . | nindent 6 }}
   strategy:
