@@ -8,9 +8,9 @@ containerPort: 8080
 
 service: { type: ClusterIP, port: 80, targetPort: 8080 }
 
-database:
-  endpoint: ""               # e.g. orders.xxxx.rds.amazonaws.com:3306
-  name: orders
+persistence: { provider: mysql, endpoint: "", name: orders, user: "", password: "" }
+
+messaging:   { provider: none, rabbitmq: { addresses: "", user: "", password: "" } }
 
 externalSecrets:
   enabled: true

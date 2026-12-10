@@ -25,11 +25,11 @@ containers:
       preStop:
         exec: { command: ["sh", "-c", "sleep {{ .Values.lifecycle.preStopSleep }}"] }
     readinessProbe:
-      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      httpGet: { path: /actuator/health/readiness, port: http }
       initialDelaySeconds: 5
       periodSeconds: 10
     livenessProbe:
-      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      httpGet: { path: /actuator/health/liveness, port: http }
       initialDelaySeconds: 15
       periodSeconds: 20
     resources: {{- toYaml .Values.resources | nindent 6 }}
