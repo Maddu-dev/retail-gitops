@@ -13,7 +13,6 @@ spec:
   template:
     metadata:
       labels: {{- include "ui.selectorLabels" . | nindent 8 }}
-      annotations:
         
     spec: {{- include "ui.podSpec" . | nindent 6 }}
 {{- end }}
