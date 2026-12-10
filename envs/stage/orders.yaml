@@ -1,0 +1,18 @@
+image:
+  repository: apsfl/retail-ui
+  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
+
+replicaCount: 2
+rollout:
+  enabled: true
+  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  analysis: { enabled: true }
+
+upstream:
+  catalog:  "http://catalog-active.retail-stage.svc:80"
+  carts:    "http://carts-active.retail-stage.svc:80"
+  orders:   "http://orders-active.retail-stage.svc:80"
+  checkout: "http://checkout-active.retail-stage.svc:80"
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
+monitoring:  { serviceMonitor: { enabled: true } }

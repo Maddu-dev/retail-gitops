@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: catalog-prod
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Maddu-dev/retail-gitops.git
+    targetRevision: main
+    path: charts/catalog
+    helm:
+      releaseName: catalog
+      valueFiles:
+        - values.yaml
+        - ../../envs/prod/catalog.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: retail-prod
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]
