@@ -1,4 +1,4 @@
-﻿image:
+image:
   repository: apsfl/retail-ui
   tag: "set-by-ci-promotion"      # retail-app CI bumps this to the commit sha
 

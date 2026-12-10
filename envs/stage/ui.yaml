@@ -1,6 +1,6 @@
-﻿image:
+image:
   repository: apsfl/retail-ui
-  tag: "set-by-promotion-pr"      # PR from devâ†’stage sets the validated sha
+  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
 
 replicaCount: 2
 rollout:

@@ -3,11 +3,11 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: {{ include "catalog.fullname" . }}
-  labels: {{- include "catalog.labels" . | nindent 4 }}
+  name: {{ include "orders.fullname" . }}
+  labels: {{- include "orders.labels" . | nindent 4 }}
 spec:
   selector: 
-    matchLabels: {{- include "catalog.selectorLabels" . | nindent 6 }}
+    matchLabels: {{- include "orders.selectorLabels" . | nindent 6 }}
   endpoints:
     - { port: http, interval: {{ .Values.monitoring.serviceMonitor.interval }}, path: {{ .Values.monitoring.serviceMonitor.path }} }
 {{- end }}

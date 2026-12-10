@@ -1,6 +1,6 @@
 image:
   repository: apsfl/retail-catalog
-  tag: "set-by-promotion-pr"      # PR from dev→stage sets the validated sha
+  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
 
 replicaCount: 2
 rollout:

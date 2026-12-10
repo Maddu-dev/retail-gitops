@@ -2,8 +2,8 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
-  name: {{ include "catalog.fullname" . }}-smoke
-  labels: {{- include "catalog.labels" . | nindent 4 }}
+  name: {{ include "orders.fullname" . }}-smoke
+  labels: {{- include "orders.labels" . | nindent 4 }}
 spec:
   metrics:
     - name: preview-smoke
@@ -14,7 +14,7 @@ spec:
         job:
           spec:
             backoffLimit: 1
-            template:                      # ← JobSpec requires this wrapper
+            template:                      #  JobSpec requires this wrapper
               spec:
                 restartPolicy: Never
                 containers:
@@ -24,5 +24,5 @@ spec:
                       - sh
                       - -c
                       - |
-                        curl -sf http://{{ include "catalog.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
+                        curl -sf http://{{ include "orders.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
 {{- end }}

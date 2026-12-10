@@ -14,7 +14,7 @@ spec:
         job:
           spec:
             backoffLimit: 1
-            template:                      # ← JobSpec requires this wrapper
+            template:                      #  JobSpec requires this wrapper
               spec:
                 restartPolicy: Never
                 containers:

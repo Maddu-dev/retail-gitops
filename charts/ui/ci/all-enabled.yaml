@@ -1,4 +1,4 @@
-﻿image: { tag: "ci" }
+image: { tag: "ci" }
 database: { endpoint: "db:3306", name: ui, user: ci, password: ci }
 consumer: { enabled: true }
 rollout:

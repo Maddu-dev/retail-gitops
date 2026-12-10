@@ -2,13 +2,13 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: {{ include "catalog.fullname" . }}
-  labels: {{- include "catalog.labels" . | nindent 4 }}
+  name: {{ include "cart.fullname" . }}
+  labels: {{- include "cart.labels" . | nindent 4 }}
 spec:
   scaleTargetRef:
     apiVersion: {{ ternary "argoproj.io/v1alpha1" "apps/v1" .Values.rollout.enabled }}
     kind: {{ ternary "Rollout" "Deployment" .Values.rollout.enabled }}
-    name: {{ include "catalog.fullname" . }}
+    name: {{ include "cart.fullname" . }}
   minReplicas: {{ .Values.autoscaling.hpa.minReplicas }}
   maxReplicas: {{ .Values.autoscaling.hpa.maxReplicas }}
   metrics:

@@ -24,7 +24,7 @@ externalSecrets:
   password: ""
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
-# Dormant for catalog (no queue consumers) — orders/checkout use it for real.
+# Dormant for catalog (no queue consumers)  orders/checkout use it for real.
 consumer: { enabled: true }
 
 probes: { path: /health }    # verify against main.go

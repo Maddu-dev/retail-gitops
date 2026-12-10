@@ -2,29 +2,29 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
-  name: {{ include "catalog.fullname" . }}
-  labels: {{- include "catalog.labels" . | nindent 4 }}
+  name: {{ include "orders.fullname" . }}
+  labels: {{- include "orders.labels" . | nindent 4 }}
 spec:
   {{- if not .Values.autoscaling.hpa.enabled }}
   replicas: {{ .Values.replicaCount }}
   {{- end }}
   selector:
-    matchLabels: {{- include "catalog.selectorLabels" . | nindent 6 }}
+    matchLabels: {{- include "orders.selectorLabels" . | nindent 6 }}
   template:
     metadata:
-      labels: {{- include "catalog.selectorLabels" . | nindent 8 }}
+      labels: {{- include "orders.selectorLabels" . | nindent 8 }}
       annotations:
         checksum/dbsecret: {{ include (print $.Template.BasePath "/secret-or-es.yaml") . | sha256sum | trunc 63 }}
-    spec: {{- include "catalog.podSpec" . | nindent 6 }}
+    spec: {{- include "orders.podSpec" . | nindent 6 }}
   strategy:
     blueGreen:
-      activeService: {{ include "catalog.fullname" . }}-active
-      previewService: {{ include "catalog.fullname" . }}-preview
+      activeService: {{ include "orders.fullname" . }}-active
+      previewService: {{ include "orders.fullname" . }}-preview
       autoPromotionEnabled: {{ .Values.rollout.blueGreen.autoPromotionEnabled }}
       scaleDownDelaySeconds: {{ .Values.rollout.blueGreen.scaleDownDelaySeconds }}
       {{- if .Values.rollout.analysis.enabled }}
       prePromotionAnalysis:
         templates:
-          - templateName: {{ include "catalog.fullname" . }}-smoke
+          - templateName: {{ include "orders.fullname" . }}-smoke
       {{- end }}
 {{- end }}

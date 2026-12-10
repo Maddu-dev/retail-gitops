@@ -1,5 +1,5 @@
 image:
-  repository: apsfl/retail-catalog
+  repository: apsfl/retail-checkout
   tag: ""                    # REQUIRED per-env (CI sha / promotion PR)
   pullPolicy: IfNotPresent
 
@@ -9,19 +9,19 @@ containerPort: 8080
 service: { type: ClusterIP, port: 80, targetPort: 8080 }
 
 database:
-  endpoint: ""               # e.g. catalog.xxxx.rds.amazonaws.com:3306
-  name: catalog
+  endpoint: ""               # e.g. checkout.xxxx.rds.amazonaws.com:3306
+  name: checkout
 
 externalSecrets:
   enabled: true
   secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
-  remoteKeys: { dbUser: retail/catalog/db-user, dbPassword: retail/catalog/db-password }
+  remoteKeys: { dbUser: retail/checkout/db-user, dbPassword: retail/checkout/db-password }
 # user/password below are the dev fallback (read only when ESO disabled)
   user: ""
   password: ""
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
-# Dormant for catalog (no queue consumers) — orders/checkout use it for real.
+# Dormant for checkout (no queue consumers)  orders/checkout use it for real.
 consumer: { enabled: true }
 
 probes: { path: /health }    # verify against main.go

@@ -1,4 +1,4 @@
-﻿image:
+image:
   repository: apsfl/retail-ui
   tag: ""                    # REQUIRED per-env (CI sha / promotion PR)
   pullPolicy: IfNotPresent
@@ -11,7 +11,7 @@ service: { type: ClusterIP, port: 80, targetPort: 8080 }
 upstream: { catalog: "", carts: "", orders: "", checkout: "" }
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
-# Dormant for ui (no queue consumers) â€” orders/checkout use it for real.
+# Dormant for ui (no queue consumers)  orders/checkout use it for real.
 consumer: { enabled: true }
 
 probes: { path: /health }    # verify against main.go

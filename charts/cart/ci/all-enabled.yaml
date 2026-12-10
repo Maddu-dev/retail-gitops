@@ -1,5 +1,5 @@
 image: { tag: "ci" }
-database: { endpoint: "db:3306", name: catalog, user: ci, password: ci }
+database: { endpoint: "db:3306", name: cart, user: ci, password: ci }
 consumer: { enabled: true }
 rollout:
   enabled: true

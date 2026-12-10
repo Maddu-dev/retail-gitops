@@ -1,4 +1,4 @@
-﻿# servicemonitor.yaml
+# servicemonitor.yaml
 {{- if .Values.monitoring.serviceMonitor.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
