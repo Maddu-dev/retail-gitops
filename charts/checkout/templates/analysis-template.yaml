@@ -24,5 +24,5 @@ spec:
                       - sh
                       - -c
                       - |
-                        curl -sf http://{{ include "cart.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}/actuator/health/readiness
+                        curl -sf http://{{ include "checkout.fullname" . }}-preview.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}{{ .Values.probes.path }}
 {{- end }}
