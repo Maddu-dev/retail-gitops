@@ -27,6 +27,9 @@ jobs:
                 -schema-location default \
                 -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
             # per-env sanity: prod must render a Rollout, dev a Deployment
-            helm template "$d" -f envs/prod/catalog.yaml | grep -q "kind: Rollout" && echo "prod renders Rollout OK"
-            helm template "$d" -f envs/dev/catalog.yaml | grep -q "kind: Deployment" && echo "dev renders Deployment OK"
+            svc=$(basename "$d")
++           test -f "envs/prod/$svc.yaml" || { echo "MISSING envs/prod/$svc.yaml"; exit 1; }
++           test -f "envs/dev/$svc.yaml"  || { echo "MISSING envs/dev/$svc.yaml";  exit 1; }
+            helm template "$d" -f "envs/prod/$svc.yaml" | grep -q "kind: Rollout"    && echo "prod renders Rollout OK"
++           helm template "$d" -f "envs/dev/$svc.yaml"  | grep -q "kind: Deployment" && echo "dev renders Deployment OK"
           done
