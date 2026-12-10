@@ -11,3 +11,8 @@ autoscaling:
 monitoring: { serviceMonitor: { enabled: true } }
 networkPolicy: { enabled: true }
 pdb: { enabled: true }
+upstream:
+  catalog: "http://catalog:80"
+  carts: "http://carts:80"
+  orders: "http://orders:80"
+  checkout: "http://checkout:80"
