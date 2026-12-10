@@ -11,4 +11,3 @@ app.kubernetes.io/name: {{ include "cart.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- define "cart.serviceAccountName" -}}{{ .Values.serviceAccount.name | default (include "cart.fullname" .) }}{{- end }}
-{{- define "cart.dbSecretName" -}}{{ include "cart.fullname" . }}-db{{- end }}

@@ -1,16 +1,18 @@
 image:
-  repository: apsfl/retail-ui
-  tag: "set-by-ci-promotion"      # retail-app CI bumps this to the commit sha
+  repository: apsfl/retail-checkout
+  tag: "set-by-ci-promotion"
 
 replicaCount: 1
-rollout: { enabled: false }       # dev = simple Deployment, fast iteration
+rollout: { enabled: false }
 
-upstream:
-  catalog:  "http://catalog.retail-dev.svc:80"
-  carts:    "http://carts.retail-dev.svc:80"
-  orders:   "http://orders.retail-dev.svc:80"
-  checkout: "http://checkout.retail-dev.svc:80"
+persistence:
+  provider: redis
+  redis:
+    url: "redis://checkout-redis.retail-dev.svc:6379"     # in-cluster dev Redis (platform phase)
+externalSecrets: { enabled: false }
 
+endpoints:
+  orders: "http://orders.retail-dev.svc:80"               # plain Deployment name in dev
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: false } }

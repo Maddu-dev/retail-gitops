@@ -1,18 +1,24 @@
 image:
-  repository: apsfl/retail-ui
-  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
+  repository: apsfl/retail-cart
+  tag: "set-by-promotion-pr"
 
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  blueGreen: { autoPromotionEnabled: <true for stage / false for prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
-upstream:
-  catalog:  "http://catalog-active.retail-stage.svc:80"
-  carts:    "http://carts-active.retail-stage.svc:80"
-  orders:   "http://orders-active.retail-stage.svc:80"
-  checkout: "http://checkout-active.retail-stage.svc:80"
+persistence:
+  provider: dynamodb
+  dynamodb:
+    tableName: carts
+    endpoint: ""                # real DynamoDB — region from AWS_REGION
+    createTable: false          # table pre-provisioned (Terraform, phase 4)
+
+aws:
+  region: "eu-west-1"           # adjust
+  accessKeyId: ""               # IRSA provides these in prod; left empty until then
+  secretAccessKey: ""
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

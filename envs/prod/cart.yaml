@@ -1,22 +1,24 @@
 image:
-  repository: apsfl/retail-catalog
+  repository: apsfl/retail-cart
   tag: "set-by-promotion-pr"
 
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen:
-    autoPromotionEnabled: false   # human runs `kubectl argo rollouts promote` after preview smoke
-    scaleDownDelaySeconds: 300
+  blueGreen: { autoPromotionEnabled: <true for stage / false for prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
 persistence:
-  provider: mysql
-  endpoint: "catalog.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
-  dbName: catalog
-externalSecrets:
-  enabled: true
-  remoteKeys: { dbUser: retail/prod/catalog/db-user, dbPassword: retail/prod/catalog/db-password }
+  provider: dynamodb
+  dynamodb:
+    tableName: carts
+    endpoint: ""                # real DynamoDB — region from AWS_REGION
+    createTable: false          # table pre-provisioned (Terraform, phase 4)
 
-autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }   # enable KEDA in phase 7
+aws:
+  region: "eu-west-1"           # adjust
+  accessKeyId: ""               # IRSA provides these in prod; left empty until then
+  secretAccessKey: ""
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

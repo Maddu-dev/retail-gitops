@@ -8,23 +8,25 @@ containerPort: 8080
 
 service: { type: ClusterIP, port: 80, targetPort: 8080 }
 
-database:
-  endpoint: ""               # e.g. cart.xxxx.rds.amazonaws.com:3306
-  name: cart
+persistence:
+  provider: dynamodb              # dynamodb | redis
+  dynamodb:
+    tableName: carts
+    endpoint: ""                  # dev: dynamodb-local URL; prod: "" (real AWS endpoint)
+    createTable: false            # dev: true (auto-create in dynamodb-local); prod: false (pre-provisioned)
 
-externalSecrets:
-  enabled: true
-  secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
-  remoteKeys: { dbUser: retail/cart/db-user, dbPassword: retail/cart/db-password }
-# user/password below are the dev fallback (read only when ESO disabled)
-  user: ""
-  password: ""
+# Dev-only credentials. In prod these come from the pod's IAM role via IRSA
+# (Phase 4, retail-platform) — these values stay empty there. Never put real
+# AWS keys in git; the dev values below only talk to a local container.
+aws:
+  region: ""
+  accessKeyId: ""
+  secretAccessKey: ""
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
 # Dormant for cart (no queue consumers)  orders/checkout use it for real.
 consumer: { enabled: true }
 
-probes: { path: /health }    # verify against main.go
 
 lifecycle:
   preStopSleep: 10                     # drain in-flight requests on switch

@@ -1,22 +1,22 @@
 image:
-  repository: apsfl/retail-catalog
+  repository: apsfl/retail-checkout
   tag: "set-by-promotion-pr"
 
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen:
-    autoPromotionEnabled: false   # human runs `kubectl argo rollouts promote` after preview smoke
-    scaleDownDelaySeconds: 300
+  blueGreen: { autoPromotionEnabled: <true stage / false prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
 persistence:
-  provider: mysql
-  endpoint: "catalog.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
-  dbName: catalog
+  provider: redis
+  redis: { url: "" }                       # from ESO
 externalSecrets:
   enabled: true
-  remoteKeys: { dbUser: retail/prod/catalog/db-user, dbPassword: retail/prod/catalog/db-password }
+  remoteKeys: { redisUrl: retail/<env>/checkout/redis-url }
 
-autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }   # enable KEDA in phase 7
+endpoints:
+  orders: "http://orders-active.retail-<env>.svc:80"      # -active suffix (rollout mode)
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

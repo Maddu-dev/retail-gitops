@@ -8,22 +8,22 @@ containers:
     imagePullPolicy: {{ .Values.image.pullPolicy }}
     ports: [{ name: http, containerPort: {{ .Values.containerPort }} }]
     env:
-      - { name: DB_ENDPOINT, value: {{ required "database.endpoint required" .Values.database.endpoint | quote }} }
-      - { name: DB_NAME,     value: {{ .Values.database.name | quote }} }
-      - name: DB_USER
-        valueFrom: { secretKeyRef: { name: {{ include "cart.dbSecretName" . }}, key: DB_USER } }
-      - name: DB_PASSWORD
-        valueFrom: { secretKeyRef: { name: {{ include "cart.dbSecretName" . }}, key: DB_PASSWORD } }
-      - { name: MESSAGING_CONSUMER_ENABLED, value: {{ .Values.consumer.enabled | quote }} }
+      - { name: RETAIL_CART_PERSISTENCE_PROVIDER, value: {{ required "persistence.provider required" .Values.persistence.provider | quote }} }
+      - { name: RETAIL_CART_PERSISTENCE_DYNAMODB_TABLE_NAME, value: {{ .Values.persistence.dynamodb.tableName | quote }} }
+      - { name: RETAIL_CART_PERSISTENCE_DYNAMODB_ENDPOINT,   value: {{ .Values.persistence.dynamodb.endpoint | quote }} }
+      - { name: RETAIL_CART_PERSISTENCE_DYNAMODB_CREATE_TABLE, value: {{ .Values.persistence.dynamodb.createTable | quote }} }
+      - { name: AWS_REGION,            value: {{ .Values.aws.region | quote }} }
+      - { name: AWS_ACCESS_KEY_ID,     value: {{ .Values.aws.accessKeyId | quote }} }
+      - { name: AWS_SECRET_ACCESS_KEY, value: {{ .Values.aws.secretAccessKey | quote }} }
     lifecycle:
       preStop:
         exec: { command: ["sh", "-c", "sleep {{ .Values.lifecycle.preStopSleep }}"] }
     readinessProbe:
-      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      httpGet: { path: /actuator/health/readiness, port: http }
       initialDelaySeconds: 5
       periodSeconds: 10
     livenessProbe:
-      httpGet: { path: {{ .Values.probes.path }}, port: http }
+      httpGet: { path: /actuator/health/liveness, port: http }
       initialDelaySeconds: 15
       periodSeconds: 20
     resources: {{- toYaml .Values.resources | nindent 6 }}

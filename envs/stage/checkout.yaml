@@ -1,18 +1,22 @@
 image:
-  repository: apsfl/retail-ui
-  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
+  repository: apsfl/retail-checkout
+  tag: "set-by-promotion-pr"
 
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  blueGreen: { autoPromotionEnabled: <true stage / false prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
-upstream:
-  catalog:  "http://catalog-active.retail-stage.svc:80"
-  carts:    "http://carts-active.retail-stage.svc:80"
-  orders:   "http://orders-active.retail-stage.svc:80"
-  checkout: "http://checkout-active.retail-stage.svc:80"
+persistence:
+  provider: redis
+  redis: { url: "" }                       # from ESO
+externalSecrets:
+  enabled: true
+  remoteKeys: { redisUrl: retail/<env>/checkout/redis-url }
+
+endpoints:
+  orders: "http://orders-active.retail-<env>.svc:80"      # -active suffix (rollout mode)
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

@@ -8,17 +8,20 @@ containerPort: 8080
 
 service: { type: ClusterIP, port: 80, targetPort: 8080 }
 
-database:
-  endpoint: ""               # e.g. checkout.xxxx.rds.amazonaws.com:3306
-  name: checkout
+persistence:
+  provider: redis
+  redis:
+    url: ""                       # dev: plain value; prod: pulled from AWS Secrets Manager via ESO
+
+endpoints:
+  orders: ""                      # e.g. http://orders-active.retail-prod.svc:80
+
+probes: { path: /health }         # NestJS
 
 externalSecrets:
   enabled: true
   secretStoreRef: { name: aws-secrets-manager, kind: ClusterSecretStore }
-  remoteKeys: { dbUser: retail/checkout/db-user, dbPassword: retail/checkout/db-password }
-# user/password below are the dev fallback (read only when ESO disabled)
-  user: ""
-  password: ""
+  remoteKeys: { redisUrl: retail/checkout/redis-url }
 
 # Blue-green safety: green boots with consumers OFF until post-promotion.
 # Dormant for checkout (no queue consumers)  orders/checkout use it for real.
