@@ -1,16 +1,21 @@
-image:
-  repository: apsfl/retail-ui
-  tag: "set-by-ci-promotion"      # retail-app CI bumps this to the commit sha
-
+image: { repository: apsfl/retail-orders, tag: "set-by-ci-promotion" }
 replicaCount: 1
-rollout: { enabled: false }       # dev = simple Deployment, fast iteration
+rollout: { enabled: false }
 
-upstream:
-  catalog:  "http://catalog.retail-dev.svc:80"
-  carts:    "http://carts.retail-dev.svc:80"
-  orders:   "http://orders.retail-dev.svc:80"
-  checkout: "http://checkout.retail-dev.svc:80"
+persistence:
+  provider: mysql
+  endpoint: "orders-db.retail-dev.svc:3306"    # dev DB — exists at platform phase; placeholder ok
+  name: orders
+  user: orders_user                              # plain-Secret branch (ESO off in dev)
+  password: "dev-only"
+externalSecrets: { enabled: false }
 
+messaging:
+  provider: rabbitmq                              # ← THE blue-green lever: none | rabbitmq
+  rabbitmq:
+    addresses: "rabbitmq.retail-dev.svc:5672"
+    user: guest                                   # dev-only; stage/prod via secret
+    password: guest
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: false } }

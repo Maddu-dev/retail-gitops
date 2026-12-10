@@ -1,18 +1,26 @@
-image:
-  repository: apsfl/retail-ui
-  tag: "set-by-promotion-pr"      # PR from devstage sets the validated sha
-
+image: { repository: apsfl/retail-orders, tag: "set-by-promotion-pr" }
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen: { autoPromotionEnabled: true, scaleDownDelaySeconds: 300 }
+  blueGreen: { autoPromotionEnabled: <true stage / false prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
-upstream:
-  catalog:  "http://catalog-active.retail-stage.svc:80"
-  carts:    "http://carts-active.retail-stage.svc:80"
-  orders:   "http://orders-active.retail-stage.svc:80"
-  checkout: "http://checkout-active.retail-stage.svc:80"
+persistence:
+  provider: mysql
+  endpoint: "orders.xxxx.eu-west-1.rds.amazonaws.com:3306"
+  name: orders
+externalSecrets:
+  enabled: true
+  remoteKeys:
+    dbUser:     retail/<env>/orders/db-user
+    dbPassword: retail/<env>/orders/db-password
+    mqUser:     retail/<env>/orders/mq-user
+    mqPassword: retail/<env>/orders/mq-password
+
+messaging:
+  provider: rabbitmq
+  rabbitmq:
+    addresses: "rabbitmq.retail-<env>.svc:5672"   # cluster-internal; prod = AmazonMQ/self-hosted later
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }

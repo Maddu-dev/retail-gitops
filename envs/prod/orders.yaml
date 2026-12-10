@@ -1,22 +1,26 @@
-image:
-  repository: apsfl/retail-catalog
-  tag: "set-by-promotion-pr"
-
+image: { repository: apsfl/retail-orders, tag: "set-by-promotion-pr" }
 replicaCount: 2
 rollout:
   enabled: true
-  blueGreen:
-    autoPromotionEnabled: false   # human runs `kubectl argo rollouts promote` after preview smoke
-    scaleDownDelaySeconds: 300
+  blueGreen: { autoPromotionEnabled: <true stage / false prod>, scaleDownDelaySeconds: 300 }
   analysis: { enabled: true }
 
 persistence:
   provider: mysql
-  endpoint: "catalog.xxxx.eu-west-1.rds.amazonaws.com:3306"   # TODO stage RDS
-  dbName: catalog
+  endpoint: "orders.xxxx.eu-west-1.rds.amazonaws.com:3306"
+  name: orders
 externalSecrets:
   enabled: true
-  remoteKeys: { dbUser: retail/prod/catalog/db-user, dbPassword: retail/prod/catalog/db-password }
+  remoteKeys:
+    dbUser:     retail/<env>/orders/db-user
+    dbPassword: retail/<env>/orders/db-password
+    mqUser:     retail/<env>/orders/mq-user
+    mqPassword: retail/<env>/orders/mq-password
 
-autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }   # enable KEDA in phase 7
+messaging:
+  provider: rabbitmq
+  rabbitmq:
+    addresses: "rabbitmq.retail-<env>.svc:5672"   # cluster-internal; prod = AmazonMQ/self-hosted later
+
+autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: true } }
