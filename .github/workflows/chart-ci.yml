@@ -2,7 +2,7 @@ name: chart-ci
 on:
   push:
     branches: [main]
-    paths: ["charts/**", "envs/**", "argocd/**", ".github/workflows/chart-ci.yml"]
+    paths: ["charts/**", "envs/**", "argocd/**", "platform/**", ".github/workflows/chart-ci.yml"]
   pull_request:
     paths: ["charts/**", "envs/**", "argocd/**"]
 
