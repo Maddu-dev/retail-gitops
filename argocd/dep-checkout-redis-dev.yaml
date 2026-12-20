@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: redis-dev
+  namespace: argocd
+  annotations:
+      argocd.argoproj.io/sync-wave: "0"
+source:
+  repoURL: https://charts.bitnami.com/bitnami
+  chart: redis
+    targetRevision: 28.3.20
+    helm:
+      values: |
+        auth:
+          enabled: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: retail-dev
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

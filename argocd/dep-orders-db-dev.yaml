@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: 
+  name: orders-db-dev
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: mysql
+    targetRevision: 14.0.3
+    helm:
+      values: |
+        auth:
+          database: orders
+          username: orders_user 
+          password: "dev-only-orders-db" 
+          primary:
+            persistence:
+              size: 2Gi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: retail-dev
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]
+
