@@ -1,4 +1,4 @@
-image: { repository: apsfl/retail-orders, tag: "set-by-ci-promotion" }
+image: { repository: apsfl/retail-orders, tag: 713318f9aff97e7e898470025764b33d059c22e7
 replicaCount: 1
 rollout: { enabled: false }
 
