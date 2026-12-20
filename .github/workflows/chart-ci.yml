@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ["charts/**", "envs/**", "argocd/**", "platform/**", ".github/workflows/chart-ci.yml"]
   pull_request:
-    paths: ["charts/**", "envs/**", "argocd/**"]
+    paths: ["charts/**", "envs/**", "argocd/**", "platform/**"]
 
 jobs:
   validate:
