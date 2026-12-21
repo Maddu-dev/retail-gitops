@@ -1,6 +1,6 @@
 image:
   repository: apsfl/retail-ui
-  tag: 713318f9aff97e7e898470025764b33d059c22e7
+  tag: 72a3b2395f18b206dc6ad13bb1fa3d6f5e1097b2
 
 replicaCount: 1
 rollout: { enabled: false }       # dev = simple Deployment, fast iteration
