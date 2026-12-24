@@ -1,0 +1,25 @@
+# App-of-apps root: the ONLY manifest applied by hand (kubectl apply -f argocd/root.yaml).
+# It manages every child Application in argocd/apps/ (directory recurse).
+# Adding a service/env = adding a file under argocd/apps/ — git is the only interface after bootstrap.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: retail-root
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Maddu-dev/retail-gitops.git
+    targetRevision: main
+    path: argocd/apps
+    directrory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
