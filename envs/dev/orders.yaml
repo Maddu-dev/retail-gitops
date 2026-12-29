@@ -1,21 +1,21 @@
-image: { repository: apsfl/retail-orders, tag: 72a3b2395f18b206dc6ad13bb1fa3d6f5e1097b2
+image: { repository: apsfl/retail-orders, tag: 72a3b2395f18b206dc6ad13bb1fa3d6f5e1097b2}
 replicaCount: 1
 rollout: { enabled: false }
 
 persistence:
   provider: mysql
-  endpoint: "orders-db.retail-dev.svc:3306"    # dev DB — exists at platform phase; placeholder ok
+  endpoint: "orders-db-primary.retail-dev.svc:3306"    # dev DB — exists at platform phase; placeholder ok
   name: orders
   user: orders_user                              # plain-Secret branch (ESO off in dev)
-  password: "dev-only"
+  password: "dev-only-orders-db"
 externalSecrets: { enabled: false }
 
 messaging:
   provider: rabbitmq                              # ← THE blue-green lever: none | rabbitmq
   rabbitmq:
     addresses: "rabbitmq.retail-dev.svc:5672"
-    user: guest                                   # dev-only; stage/prod via secret
-    password: guest
+    user: retail_mq                               # dev-only; stage/prod via secret
+    password: dev-only-mq
 
 autoscaling: { hpa: { enabled: false }, keda: { enabled: false } }
 monitoring:  { serviceMonitor: { enabled: false } }

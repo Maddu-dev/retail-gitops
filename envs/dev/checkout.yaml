@@ -8,7 +8,7 @@ rollout: { enabled: false }
 persistence:
   provider: redis
   redis:
-    url: "redis://checkout-redis.retail-dev.svc:6379"     # in-cluster dev Redis (platform phase)
+    url: "redis://checkout-redis-master.retail-dev.svc:6379"     # in-cluster dev Redis (platform phase)
 externalSecrets: { enabled: false }
 
 endpoints:

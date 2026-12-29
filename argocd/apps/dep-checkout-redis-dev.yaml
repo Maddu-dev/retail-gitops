@@ -5,14 +5,18 @@ metadata:
   namespace: argocd
   annotations:
       argocd.argoproj.io/sync-wave: "0"
-source:
-  repoURL: https://charts.bitnami.com/bitnami
-  chart: redis
+spec:
+  project: default
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: redis
     targetRevision: 28.3.20
     helm:
+      releaseName: checkout-redis
       values: |
         auth:
           enabled: false
+        architecture: standalone
   destination:
     server: https://kubernetes.default.svc
     namespace: retail-dev

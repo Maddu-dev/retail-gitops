@@ -9,13 +9,15 @@ spec:
   project: default
   source:
     repoURL: https://charts.bitnami.com/bitnami
-    chart: mysql
+    chart: rabbitmq
     targetRevision: 16.0.14
     helm:
       values: |
         auth:
           username: retail_mq 
           password: "dev-only-mq"
+        persistence:
+          enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: retail-dev
