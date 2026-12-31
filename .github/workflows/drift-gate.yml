@@ -1,0 +1,15 @@
+# retail-gitops/.github/workflows/drift-gate.yml
+name: drift-gate
+on:
+  pull_request:
+    paths: ['envs/stage/**', 'envs/prod/**']   # only human deployment PRs
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # checkout retail-platform and run its reusable drift check instead:
+      - name: Terraform drift check
+        uses: Maddu-dev/retail-platform/.github/workflows/tf-drift-check.yml@main
+        secrets: inherit
