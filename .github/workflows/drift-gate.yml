@@ -8,7 +8,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # checkout retail-platform and run its reusable drift check instead:
       - name: Terraform drift check
         uses: Maddu-dev/retail-platform/.github/workflows/tf-drift-check.yml@main
